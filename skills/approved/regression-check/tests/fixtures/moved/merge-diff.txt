@@ -1,0 +1,8 @@
+diff --git a/README.md b/README.md
+index b59cfbc..598fe8f 100644
+--- a/README.md
++++ b/README.md
+@@ -12 +12,2 @@ Padding line that keeps hunks apart, number 3.
+-Unrelated paragraph that stays put.
++Unrelated paragraph, edited on the branch.
++A voter the rule refuses throws `ERR_KERNEL_ACTION_FORBIDDEN`.

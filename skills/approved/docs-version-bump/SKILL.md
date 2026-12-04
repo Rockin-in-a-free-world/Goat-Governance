@@ -70,8 +70,11 @@ every promotion: only the current release ships `/llms-full.txt` and `/llms.txt`
 copy-for-LLM actions. The copied landing page still carries the current site's "Full docs in
 one file" card, which would 404 under `/archive` and fail `check-built-links`.
 
-- Remove that `<LandingCard>` (and its now-unused `FileText` import) from
-  `content/archived/B/index.mdx`.
+- Remove that card from `content/archived/B/index.mdx` — find it by `href="/llms-full.txt"`,
+  since the landing components change between releases (a `<LandingCard>` with a `FileText`
+  import in older trees, a `<HomeCard icon="configuration">` in newer ones). Drop any import
+  the removal leaves unused, and trim the enclosing section's description if it still
+  advertises the one-file dump.
 - The freeze script deliberately leaves `/llms-full.txt` links untouched, so confirm none
   remain: `grep -rn llms-full content/archived/B content/archived/_snippets/B` must return
   nothing.

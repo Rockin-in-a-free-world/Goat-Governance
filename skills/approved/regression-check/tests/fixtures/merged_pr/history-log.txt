@@ -1,0 +1,64 @@
+@@COMMIT 36b6fa1 release: keeps Promise<1>, state the rule once
+
+diff --git a/README.md b/README.md
+index 3ffeebb..b59cfbc 100644
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,10 @@
+ # Client
+-#### `voteAction(opts)` -> `Promise<1 | object>`
++#### `voteAction(opts)` -> `Promise<1>`
+ Padding line that keeps hunks apart, number 0.
+ Padding line that keeps hunks apart, number 1.
+ Padding line that keeps hunks apart, number 2.
+ Padding line that keeps hunks apart, number 3.
+-A voter the rule refuses throws `ERR_KERNEL_ACTION_FORBIDDEN`.
++The section intro states the error rule once for every method.
+ Padding line that keeps hunks apart, number 0.
+ Padding line that keeps hunks apart, number 1.
+ Padding line that keeps hunks apart, number 2.
+@@COMMIT 7fb389f release: union heading
+
+diff --git a/README.md b/README.md
+index 47360c6..3ffeebb 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # Client
+-#### `voteAction(opts)` -> `Promise<1>`
++#### `voteAction(opts)` -> `Promise<1 | object>`
+ Padding line that keeps hunks apart, number 0.
+ Padding line that keeps hunks apart, number 1.
+ Padding line that keeps hunks apart, number 2.
+@@COMMIT 36b6fa1 release: keeps Promise<1>, state the rule once
+
+diff --git a/README.md b/README.md
+index 3ffeebb..b59cfbc 100644
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,10 @@
+ # Client
+-#### `voteAction(opts)` -> `Promise<1 | object>`
++#### `voteAction(opts)` -> `Promise<1>`
+ Padding line that keeps hunks apart, number 0.
+ Padding line that keeps hunks apart, number 1.
+ Padding line that keeps hunks apart, number 2.
+ Padding line that keeps hunks apart, number 3.
+-A voter the rule refuses throws `ERR_KERNEL_ACTION_FORBIDDEN`.
++The section intro states the error rule once for every method.
+ Padding line that keeps hunks apart, number 0.
+ Padding line that keeps hunks apart, number 1.
+ Padding line that keeps hunks apart, number 2.
+@@COMMIT 7fb389f release: union heading
+
+diff --git a/README.md b/README.md
+index 47360c6..3ffeebb 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # Client
+-#### `voteAction(opts)` -> `Promise<1>`
++#### `voteAction(opts)` -> `Promise<1 | object>`
+ Padding line that keeps hunks apart, number 0.
+ Padding line that keeps hunks apart, number 1.
+ Padding line that keeps hunks apart, number 2.

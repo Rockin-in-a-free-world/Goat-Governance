@@ -1,0 +1,10 @@
+diff --git a/README.md b/README.md
+index b59cfbc..2f7bb44 100644
+--- a/README.md
++++ b/README.md
+@@ -6,0 +7 @@ Padding line that keeps hunks apart, number 3.
++<<<<<<< release
+@@ -7,0 +9,3 @@ The section intro states the error rule once for every method.
++=======
++A different sentence the branch wrote in the same place.
++>>>>>>> docs

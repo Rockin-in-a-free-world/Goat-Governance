@@ -1,0 +1,9 @@
+diff --git a/README.md b/README.md
+index b59cfbc..cf0d382 100644
+--- a/README.md
++++ b/README.md
+@@ -7,0 +8 @@ The section intro states the error rule once for every method.
++A voter the rule refuses throws `ERR_KERNEL_ACTION_FORBIDDEN`.
+@@ -12 +13 @@ Padding line that keeps hunks apart, number 3.
+-Unrelated paragraph that stays put.
++Unrelated paragraph, edited on the branch.

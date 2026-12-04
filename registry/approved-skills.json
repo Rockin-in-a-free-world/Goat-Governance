@@ -16,11 +16,11 @@
     },
     "docs-version-bump": {
       "accepted_risks": [],
-      "approved_at": "2026-10-30T15:08:14Z",
+      "approved_at": "2026-11-26T08:35:18Z",
       "approved_by": [
-        "the-goat"
+        "hb"
       ],
-      "digest": "sha256:7f25a49947602c7d7cf972fd39450f66d7754058e0ac0038078f5aab62a783ce",
+      "digest": "sha256:68bb5900f576b46f5b12b3df7e91b433426f9a77800c4682752798ec26cfba8a",
       "history": [
         {
           "accepted_risks": [],
@@ -81,9 +81,21 @@
           "scan_findings": [],
           "source": "in-repo maintainer authoring; renamed from the prior approved skill and re-entered through candidates",
           "status": "approved"
+        },
+        {
+          "accepted_risks": [],
+          "approved_at": "2026-10-30T15:08:14Z",
+          "approved_by": [
+            "the-goat"
+          ],
+          "digest": "sha256:7f25a49947602c7d7cf972fd39450f66d7754058e0ac0038078f5aab62a783ce",
+          "review_note": "Maintainer edit: step 2 of versioning.md now details deleting both retired trees; SKILL.md parenthetical corrected to match.",
+          "scan_findings": [],
+          "source": "maintainer-edit",
+          "status": "approved"
         }
       ],
-      "review_note": "Maintainer edit: step 2 of versioning.md now details deleting both retired trees; SKILL.md parenthetical corrected to match.",
+      "review_note": "Generalise the archived-landing LLM card removal step: locate the card by href, cover LandingCard and HomeCard variants, trim stale section description.",
       "scan_findings": [],
       "source": "maintainer-edit",
       "status": "approved"
@@ -291,6 +303,19 @@
       "review_note": "Reviewed as the standalone SKILL.md only: clean frontmatter (name/description/argument-hint/license, no allowed-tools/hooks/context/agent), no bundled scripts, prose-only coding-style directive (YAGNI/stdlib-first), no instruction-override/secret/destructive/persistence patterns. Deliberately excluded the rest of the upstream repo's plugin bundle: .claude-plugin/plugin.json registers SessionStart/SubagentStart/UserPromptSubmit hooks (hooks/*.js) that run unconditionally with no per-task gate, and ponytail-mcp/ is a separate MCP server -- neither reviewed nor approved here; this repo has no governed boundary for auto-executing plugin hooks yet.",
       "scan_findings": [],
       "source": "https://github.com/DietrichGebert/ponytail (skills/ponytail/SKILL.md, MIT license, commit as of 2026-09-06)",
+      "status": "approved"
+    },
+    "regression-check": {
+      "accepted_risks": [],
+      "approved_at": "2026-12-02T10:36:29Z",
+      "approved_by": [
+        "hb"
+      ],
+      "digest": "sha256:b706318ca4161ffb51e04e22b471ba741e63a638d62ebbc2d5b86f07dd7e730f",
+      "history": [],
+      "review_note": "Human approval by hb after: static scan 0 findings; independent agent review round 1 requested 4 blocking changes (script path, table row 2 accuracy, read-only claim, provenance), all resolved in round 2 with no new blocking issues; 12 tests pass; parity with the earlier process-running version on real release history",
+      "scan_findings": [],
+      "source": "authored 2026-12-02 in a maintainer-directed session for the MDK docs workspace, from memory candidate merge_check_release_reverts; standard library only; fixtures synthetic, generated from SKILL.md's own commands",
       "status": "approved"
     },
     "vale": {

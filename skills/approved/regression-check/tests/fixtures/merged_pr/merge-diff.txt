@@ -1,0 +1,7 @@
+diff --git a/README.md b/README.md
+index b59cfbc..0b9f23b 100644
+--- a/README.md
++++ b/README.md
+@@ -2 +2 @@
+-#### `voteAction(opts)` -> `Promise<1>`
++#### `voteAction(opts)` -> `Promise<1 | object>`

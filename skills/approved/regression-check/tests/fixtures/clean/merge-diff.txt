@@ -1,0 +1,7 @@
+diff --git a/README.md b/README.md
+index b59cfbc..d28c8b6 100644
+--- a/README.md
++++ b/README.md
+@@ -12 +12 @@ Padding line that keeps hunks apart, number 3.
+-Unrelated paragraph that stays put.
++Unrelated paragraph, edited on the branch.
