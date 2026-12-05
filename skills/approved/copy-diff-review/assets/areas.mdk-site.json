@@ -1,0 +1,11 @@
+[
+  ["src/app/page", "Home"], ["Home", "Home"],
+  ["Header", "Site header"],
+  ["BuildAWorker", "Build a Worker"],
+  ["build-an-app", "Build an app"], ["BuildAnApp", "Build an app"], ["pages.ts", "Build an app"],
+  ["app/partners", "Partners"], ["Partners", "Partners"],
+  ["app/roadmap", "Roadmap"], ["Roadmap", "Roadmap"],
+  ["app/vision", "Vision"], ["Vision", "Vision"],
+  ["content/blog", "Blog"],
+  ["worker", "Store"], ["Store", "Store"], ["SourceLabel", "Store"]
+]

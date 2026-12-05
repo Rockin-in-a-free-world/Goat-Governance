@@ -14,6 +14,19 @@
       "source": "https://github.com/DietrichGebert/ponytail (benchmarks/arms/caveman-SKILL.md, MIT license, commit as of 2026-09-06) -- same author/repo as the approved ponytail skill, which names Caveman as its companion",
       "status": "approved"
     },
+    "copy-diff-review": {
+      "accepted_risks": [],
+      "approved_at": "2026-12-05T08:56:27Z",
+      "approved_by": [
+        "the-goat"
+      ],
+      "digest": "sha256:bef4d64c180b52bd6754d3ce94fc25a9804c10177a3cf7c9c23907a4c5a231fe",
+      "history": [],
+      "review_note": "Scan PASS 0 findings. Scripts read and write local files only: no subprocess, no network; git runs outside the skill. Template loads Google Fonts when opened, disclosed in Limits. Used on two real diffs (73cbcca, a2f3cc4).",
+      "scan_findings": [],
+      "source": "authored 2026-12-04 in a maintainer-directed session, from the page built to review the landing site's pre-launch copy-proof PR",
+      "status": "approved"
+    },
     "docs-version-bump": {
       "accepted_risks": [],
       "approved_at": "2026-11-26T08:35:18Z",

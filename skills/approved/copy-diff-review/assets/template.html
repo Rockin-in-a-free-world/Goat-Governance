@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a proofreader's review sheet for one PR, read by the reviewer and the site owner
+   IDEA a marked-up galley proof: the old line set plain, the new line with each correction inked in rose
+   PICTURE the tally strip: every edit as one cell, coloured by kind, grouped by page, so the PR's shape reads at once
+   COLOUR the site's own bone ground and ink, its orange as the accent, rose blush for every change
+   TYPE Space Grotesk for headings (close to the site's grotesk), Inter for copy, JetBrains Mono for paths
+   LAYOUT title and finding over the tally strip; filters; then page sections of two-column rows that stack on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ede9e3,#141210);--panel:light-dark(#f7f5f1,#1d1a17);--ink:light-dark(#0b0a09,#efeae3);
+--soft:light-dark(#0b0a09a8,#efeae3b0);--faint:light-dark(#0b0a0966,#efeae370);--rule:light-dark(#0b0a0924,#efeae324);
+--orange:#f7931a;--brown:light-dark(#995b10,#f2b766);
+--rose:light-dark(#f6cdd3,#6b2f3b);--rose-ink:light-dark(#7a2134,#ffd9df);--rose-line:light-dark(#d98393,#c9707f);
+--k-comma:light-dark(#e9a3ae,#b5596a);--k-stop:light-dark(#f7931a,#f7931a);--k-case:light-dark(#8a7a66,#a89a87);--k-word:light-dark(#0b0a09,#efeae3);--k-move:light-dark(#2e6f8e,#6fb0cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;font-feature-settings:'calt' 0;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,3.6vw,40px);line-height:1.05;text-wrap:balance;max-width:20ch}
+.lede{max-width:68ch;color:var(--soft);margin:16px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+code,.path{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end}
+.tally{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;font-size:14px}
+.trow span:first-child{color:var(--soft)}
+.trow span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cells i{width:14px;height:14px;border-radius:2px;display:block}
+.k-comma{background:var(--k-comma)}.k-stop{background:var(--k-stop)}.k-case{background:var(--k-case)}.k-word{background:var(--k-word)}.k-move{background:var(--k-move)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:20px}
+.chip{font:500 14px/1 Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:2px;display:block}
+.chip[aria-pressed=false]{opacity:.45}
+.chip:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+input[type=search]{font:16px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);flex:1 1 220px;max-width:340px}
+.count{color:var(--soft);font-size:14px;margin-left:auto}
+.jump{font:500 14px/1 Inter,sans-serif;color:var(--ink);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;border:1px solid var(--orange)}
+.jump:hover{background:color-mix(in srgb,var(--orange) 18%,transparent)}
+.report{margin-top:64px;padding-top:36px;border-top:2px solid var(--ink)}
+.report h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;text-wrap:balance;max-width:20ch}
+.report footer{margin-top:0}
+nav.scroll{display:flex;gap:6px 18px;overflow-x:auto;padding:14px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+nav.scroll a:hover{border-color:var(--orange)}
+nav.scroll a span{color:var(--faint);margin-left:4px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.area{margin-top:44px}
+.area>h2{font-size:26px;line-height:1.1;display:flex;gap:12px;align-items:baseline}
+.area>h2 small{font:400 14px Inter,sans-serif;color:var(--soft);letter-spacing:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:14px;font-weight:600}
+.head span:last-child{color:var(--rose-ink)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.sec h3{font:500 13px/1 "JetBrains Mono",monospace;color:var(--brown);letter-spacing:0;padding:16px 0 4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:10px 0 14px}
+.row+.row{border-top:1px dashed var(--rule)}
+.row p{margin:0;font-size:15.5px;line-height:1.6;max-width:62ch}
+.before{color:var(--soft)}
+.after ins{text-decoration:none;background:var(--rose);color:var(--rose-ink);border-radius:3px;padding:1px 3px;box-shadow:inset 0 -2px 0 var(--rose-line)}
+.after del{color:var(--rose-ink);background:color-mix(in srgb,var(--rose) 55%,transparent);text-decoration:line-through 2px var(--rose-line);padding:0 5px;margin:0 1px;border-radius:3px;outline:1px dashed var(--rose-line);outline-offset:-1px;font-weight:600}
+.final{margin:10px 0 0;padding:6px 0 6px 14px;border-left:3px solid var(--rose-line);color:var(--ink);font-size:15.5px;line-height:1.6;max-width:62ch}
+.final span{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tags span{font-size:12.5px;color:var(--soft);display:inline-flex;gap:5px;align-items:center}
+.tags i{width:8px;height:8px;border-radius:2px;display:block}
+.lab{display:none;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.empty{padding:40px 0;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:18px}
+.legend ins{text-decoration:none;background:var(--rose);color:var(--rose-ink);border-radius:3px;padding:1px 4px;box-shadow:inset 0 -2px 0 var(--rose-line)}
+.legend del{color:var(--rose-ink);background:color-mix(in srgb,var(--rose) 55%,transparent);font-weight:600;padding:0 5px;text-decoration:line-through 1.5px var(--rose-line);outline:1px dashed var(--rose-line);outline-offset:-1px;border-radius:3px;padding:0 3px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--rule);margin-top:56px;padding-top:20px}
+footer p{margin:0 0 8px;max-width:80ch}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.jump{width:100%;justify-content:center}.head{display:none}.row{grid-template-columns:minmax(0,1fr);gap:10px}.lab{display:block}.trow{grid-template-columns:6.5em minmax(0,1fr) 2em}.cells i{width:11px;height:11px}.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>__HEADING__</h1>
+    <div class="controls" role="group" aria-label="Filter">
+      <span id="chips"></span>
+      <input type="search" id="q" placeholder="Search copy" aria-label="Search copy">
+      <span class="count" id="count"></span>
+      <a class="jump" href="#report">Report ↓</a>
+    </div>
+  </div>
+</header>
+<nav class="scroll" id="nav" aria-label="Pages"></nav>
+<main class="band" style="padding-top:8px">
+  <div class="wrap" id="list"></div>
+  <div class="wrap">
+    <section class="report" id="report" aria-label="Report">
+    <div class="top">
+      <div>
+        <h2 id="finding">__HEADING__</h2>
+        <p class="lede" id="summary">Before and after for every line of site copy this PR changes.</p>
+      </div>
+      <div class="tally" id="tally" aria-label="Edits per page, one cell per edit, coloured by kind"></div>
+    </div>
+    <div class="legend">
+      <span><ins>Rose highlight</ins> text the PR adds or rewrites</span>
+      <span><del>.</del> text the PR removes, shown where it was</span>
+    </div>
+    </section>
+  </div>
+  <div class="wrap">
+    <footer>
+      <p>Source: <code>__HEADREF__</code> (__HEAD__, __DATE__) against its base, <code>__BASEREF__</code> (__BASE__). Uncommitted changes in the working tree aren't included.</p>
+      <p>Only reader-facing copy is shown: page text, navigation, button labels, the blog post and the Worker store text. Code comments, scripts, lint config and internal docs that also changed in the PR are left out.</p>
+__NOTES__
+    </footer>
+  </div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const rows = JSON.parse(document.getElementById('data').textContent);
+const KINDS = [
+  {name:'Serial comma', cls:'k-comma'},
+  {name:'Full stop dropped', cls:'k-stop'},
+  {name:'Capitalisation', cls:'k-case'},
+  {name:'Wording', cls:'k-word'},
+  {name:'Restructured', cls:'k-move'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const kindOf = n => KINDS.find(k => k.name === n);
+const areas = [...new Set(rows.map(r => r.area))];
+rows.forEach((r,i) => { r.id = i; r.afterText = r.after.filter(s => s[0] !== 'del').map(s => s[0] === 'break' ? '\n' : s[1]).join(''); });
+
+const on = new Set(KINDS.map(k => k.name));
+let q = '';
+
+const count = n => rows.filter(r => r.kinds.includes(n)).length;
+const pages = new Set(rows.map(r => r.area)).size;
+document.getElementById('finding').textContent = rows.length + ' copy edits across ' + pages + ' parts of the site';
+const parts = KINDS.map(k => [k.name, count(k.name)]).filter(p => p[1]);
+document.getElementById('summary').innerHTML = parts.map(([n, c]) => '<b>' + c + '</b> ' + esc(n.toLowerCase())).join(', ') +
+  '. A row with more than one kind of edit counts once for each.';
+
+document.getElementById('tally').innerHTML = areas.map(a => {
+  const rs = rows.filter(r => r.area === a);
+  const cells = rs.flatMap(r => r.kinds.map(k => '<i class="' + kindOf(k).cls + '" title="' + esc(k) + '"></i>')).join('');
+  return '<div class="trow"><span>' + esc(a) + '</span><span class="cells">' + cells + '</span><span>' + rs.length + '</span></div>';
+}).join('');
+
+document.getElementById('chips').innerHTML = KINDS.map(k =>
+  '<button class="chip" type="button" id="chip-' + slug(k.name) + '" data-k="' + esc(k.name) + '" aria-pressed="true"><i class="' + k.cls + '"></i>' + esc(k.name) + ' <span style="color:var(--soft)">' + count(k.name) + '</span></button>'
+).join(' ');
+
+const afterHtml = r => r.after.map(([k,t]) =>
+  k === 'break' ? '<br>' : k === 'add' ? '<ins>' + esc(t) + '</ins>' : k === 'del' ? '<del title="Removed">' + esc(t.trim() || t) + '</del>' : esc(t)
+).join('');
+
+function render(){
+  const ql = q.trim().toLowerCase();
+  const vis = rows.filter(r => r.kinds.some(k => on.has(k)) && (!ql || (r.before + ' ' + r.afterText + ' ' + r.section).toLowerCase().includes(ql)));
+  document.getElementById('count').textContent = vis.length === rows.length ? 'Showing all ' + rows.length : 'Showing ' + vis.length + ' of ' + rows.length;
+  const shown = areas.filter(a => vis.some(r => r.area === a));
+  document.getElementById('nav').innerHTML = shown.map(a =>
+    '<a href="#' + slug(a) + '">' + esc(a) + '<span>' + vis.filter(r => r.area === a).length + '</span></a>').join('');
+  document.getElementById('list').innerHTML = shown.length ? shown.map(a => {
+    const rs = vis.filter(r => r.area === a);
+    const secs = [...new Set(rs.map(r => r.section))];
+    return '<section class="area" id="' + slug(a) + '"><h2>' + esc(a) + '<small>' + rs.length + (rs.length === 1 ? ' edit' : ' edits') + '</small></h2>' +
+      '<div class="head"><span>Before</span><span>After</span></div>' +
+      secs.map(s => '<div class="sec"><h3>' + esc(s) + '</h3>' + rs.filter(r => r.section === s).map(r =>
+        '<div class="row"><div><div class="lab">Before</div><p class="before">' + esc(r.before) + '</p></div>' +
+        '<div><div class="lab">After</div><p class="after">' + afterHtml(r) + '</p>' +
+        ((r.kinds.includes('Wording') || r.kinds.includes('Restructured')) ? '<blockquote class="final"><span>Reads as</span>' + r.afterText.split('\n').map(x => esc(x.replace(/\s+/g,' ').trim())).join('<br>') + '</blockquote>' : '') +
+        '<div class="tags">' + r.kinds.map(k => '<span><i class="' + kindOf(k).cls + '"></i>' + esc(k) + '</span>').join('') + '</div></div></div>'
+      ).join('') + '</div>').join('') + '</section>';
+  }).join('') : '<p class="empty">No edits match. Turn a filter back on or clear the search.</p>';
+}
+
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k;
+  if (on.has(k)) on.delete(k); else on.add(k);
+  b.setAttribute('aria-pressed', on.has(k));
+  render();
+});
+document.getElementById('q').addEventListener('input', e => { q = e.target.value; render(); });
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>
