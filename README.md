@@ -5,6 +5,10 @@ Portable trust boundary for Claude skills, shared memory, MCP server records.
 > Governance shrinks what the agent is told: isolation shrinks what the agent can reach. 
 > This is governance only.
 
+Tune Claude behavior.
+
+For repetitive tasks, consider [skills](skills/).
+
 ## TL;DR
 
 External material enters quarantine under `candidates/`. Human reviews. Promotion SHA-256 pins approved content in `registry/`. Claude uses only digest-verified approved items, and only after you agree per session. Maintainer edits to approved items use shorter [reseal flow](#maintainer-edit-and-reseal).

@@ -29,11 +29,11 @@
     },
     "docs-version-bump": {
       "accepted_risks": [],
-      "approved_at": "2026-11-26T08:35:18Z",
+      "approved_at": "2026-12-07T15:10:52Z",
       "approved_by": [
-        "hb"
+        "the-goat"
       ],
-      "digest": "sha256:68bb5900f576b46f5b12b3df7e91b433426f9a77800c4682752798ec26cfba8a",
+      "digest": "sha256:7d039aa5bd99205dea7ee40f5895d46d4a6f4d379f130affa467a603a149e6e8",
       "history": [
         {
           "accepted_risks": [],
@@ -106,9 +106,33 @@
           "scan_findings": [],
           "source": "maintainer-edit",
           "status": "approved"
+        },
+        {
+          "accepted_risks": [],
+          "approved_at": "2026-11-26T08:35:18Z",
+          "approved_by": [
+            "hb"
+          ],
+          "digest": "sha256:68bb5900f576b46f5b12b3df7e91b433426f9a77800c4682752798ec26cfba8a",
+          "review_note": "Generalise the archived-landing LLM card removal step: locate the card by href, cover LandingCard and HomeCard variants, trim stale section description.",
+          "scan_findings": [],
+          "source": "maintainer-edit",
+          "status": "approved"
+        },
+        {
+          "accepted_risks": [],
+          "approved_at": "2026-12-07T15:01:36Z",
+          "approved_by": [
+            "the-goat"
+          ],
+          "digest": "sha256:7caf30e534ebea4ee0d339b26d034eaec61463815f442f02fe8c41178e3e1bf4",
+          "review_note": "Added outcome-20261207_promote-v-1.md (promotion outcome notes, user-approved text); SKILL.md and scripts unchanged",
+          "scan_findings": [],
+          "source": "maintainer-edit",
+          "status": "approved"
         }
       ],
-      "review_note": "Generalise the archived-landing LLM card removal step: locate the card by href, cover LandingCard and HomeCard variants, trim stale section description.",
+      "review_note": "Outcome file updated (redirect bullet reworded by maintainer); SKILL.md and scripts unchanged",
       "scan_findings": [],
       "source": "maintainer-edit",
       "status": "approved"
